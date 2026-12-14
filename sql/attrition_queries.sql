@@ -60,8 +60,9 @@ ORDER BY monthly_income DESC;
 
 -- 6. Data-quality checks.
 SELECT
-    COUNT(*) - COUNT(DISTINCT employee_id) AS duplicate_employee_ids,
+    COUNT(employee_id) - COUNT(DISTINCT employee_id) AS duplicate_employee_ids,
     COUNT(*) FILTER (WHERE age < 18 OR age > 70) AS invalid_ages,
     COUNT(*) FILTER (WHERE monthly_income < 0) AS negative_income,
-    COUNT(*) FILTER (WHERE attrition NOT IN ('Yes', 'No')) AS invalid_attrition_values
+    COUNT(*) FILTER (WHERE attrition IS NULL OR attrition NOT IN ('Yes', 'No')) AS invalid_attrition_values,
+    COUNT(*) FILTER (WHERE employee_id IS NULL) AS missing_employee_ids
 FROM hr_data;
